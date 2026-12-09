@@ -1,0 +1,12 @@
+{
+  "site": "결희",
+  "images": {
+    "keyEnv": "PERSONACON_KEY",
+    "magic": "NWPC1",
+    "dirs": [
+      "assets/personacons-final"
+    ],
+    "label": "그림"
+  },
+  "manifestIcons": true
+}
