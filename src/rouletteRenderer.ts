@@ -335,13 +335,15 @@ export class RouletteRenderer {
     const panelX = (timerRect.left + timerRect.width / 2 - canvasRect.left) * cssScale - panelWidth / 2;
     const panelY = (timerRect.bottom - canvasRect.top + 14 + WINNER_PANEL_DROP) * cssScale;
     const panelHeight = Math.min(156 * uiScale() * winnerScale * cssScale, height - panelY - 16 * cssScale);
+    // 상자 안의 글자·공·테두리도 상자와 같은 큰 화면 배율로 키운다(창 폭 1920 이하에서는 전과 같음)
+    const contentScale = winnerScale * uiScale();
     if (panelHeight < 72 * cssScale) return;
 
     ctx.save();
     ctx.fillStyle = theme.winnerBackground;
     ctx.fillRect(panelX, panelY, panelWidth, panelHeight);
     // 모서리가 한 칸 비는 십자 모양 도트 테두리
-    const edge = Math.max(2, Math.round(3 * winnerScale * cssScale));
+    const edge = Math.max(2, Math.round(3 * contentScale * cssScale));
     ctx.fillStyle = DOT_ACCENT;
     ctx.fillRect(panelX, panelY - edge, panelWidth, edge);
     ctx.fillRect(panelX, panelY + panelHeight, panelWidth, edge);
@@ -350,19 +352,19 @@ export class RouletteRenderer {
 
     // Keep enlarged pixel art crisp; smooth only when shrinking a source image.
     const marbleImage = this.getMarbleImage(winner.name);
-    const marbleSize = Math.min(92 * winnerScale * cssScale, panelHeight * .54);
+    const marbleSize = Math.min(92 * contentScale * cssScale, panelHeight * .54);
     const nameCenterY = panelY + panelHeight * .7;
     const marbleCenterY = nameCenterY;
 
-    const textWidth = Math.max(1, panelWidth - marbleSize - 54 * winnerScale * cssScale);
-    const sidePadding = 18 * winnerScale * cssScale;
-    const nameGap = 18 * winnerScale * cssScale;
+    const textWidth = Math.max(1, panelWidth - marbleSize - 54 * contentScale * cssScale);
+    const sidePadding = 18 * contentScale * cssScale;
+    const nameGap = 18 * contentScale * cssScale;
     // '당첨' 글자는 상자 정가운데
     const panelCenterX = panelX + panelWidth / 2;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = `700 ${Math.min(36 * winnerScale * cssScale, panelHeight * .24)}px ${DOT_FONT_FAMILY}`;
-    const labelShadow = Math.max(1, Math.round(3 * winnerScale * cssScale));
+    ctx.font = `700 ${Math.min(36 * contentScale * cssScale, panelHeight * .24)}px ${DOT_FONT_FAMILY}`;
+    const labelShadow = Math.max(1, Math.round(3 * contentScale * cssScale));
     const labelY = panelY + panelHeight * .28;
     ctx.fillStyle = DOT_RED;
     ctx.fillText('당 첨', panelCenterX + labelShadow, labelY + labelShadow);
@@ -370,7 +372,7 @@ export class RouletteRenderer {
     ctx.fillText('당 첨', panelCenterX, labelY);
 
     const characters = Array.from(winner.name);
-    const maxNameSize = Math.min(58 * winnerScale * cssScale, panelHeight * .37);
+    const maxNameSize = Math.min(58 * contentScale * cssScale, panelHeight * .37);
     const nameBlockHeight = panelHeight * .46;
     let nameLines = [winner.name];
     let nameSize = 0;
